@@ -1,0 +1,35 @@
+body {
+  background-color: #aabbcc40;
+  padding: 40px;
+}
+
+.star {
+  font-size: 25px;
+  cursor: pointer;
+  color: #ccc;
+}
+
+.star.active {
+  color: rgb(38, 0, 255);
+}
+.form-label {
+  font-weight: 500;
+  color: #0d47a1;
+}
+.card h4 {
+  color: #1253b5; /* Company name – dark blue */
+}
+.reviewForm {
+  background: linear-gradient(135deg, #5ceab600, #ffffff);
+}
+.star-black {
+  color: black;
+}
+
+.star-left {
+  color: lightgray;
+}
+.rating {
+  color: rgb(8, 0, 255);
+  font-size: 20px;
+}

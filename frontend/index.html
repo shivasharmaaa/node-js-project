@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Review Form</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <!-- Left: Review Form -->
+        <div class="col-md-6">
+          <div class="card shadow p-4 reviewForm">
+            <h4 class="text-center mb-3">Add Review</h4>
+
+            <form id="reviewForm" onsubmit="handleSubmit(event)">
+              <!-- Company Name -->
+              <div class="mb-3">
+                <label class="form-label rounded">Company Name</label>
+                <textarea
+                  id="company"
+                  rows="1"
+                  class="form-control shadow-sm"
+                  placeholder="Enter company name"
+                  required
+                ></textarea>
+              </div>
+
+              <!-- Pros -->
+              <div class="mb-3">
+                <label class="form-label">Pros</label>
+                <textarea
+                  id="pros"
+                  class="form-control shadow-sm"
+                  rows="3"
+                  placeholder="Good things"
+                  required
+                ></textarea>
+              </div>
+
+              <!-- Cons -->
+              <div class="mb-3">
+                <label class="form-label">Cons</label>
+                <textarea
+                  id="cons"
+                  class="form-control shadow-sm"
+                  rows="3"
+                  placeholder="Bad things"
+                  required
+                ></textarea>
+              </div>
+
+              <!-- Star Rating -->
+              <div class="mb-3">
+                <label class="form-label d-block">Rating</label>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn btn-primary w-25">Submit</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Submitted Reviews -->
+        <div class="col-md-6">
+          <div
+            class="w-100 bg-light mb-2 mt-md-0 mt-3 text-success d-flex justify-content-center align-items-center"
+            style="height: 50px"
+          >
+            <h4>Company Reviews</h4>
+          </div>
+          <div class="d-flex gap-4">
+            <input
+              type="text"
+              id="search"
+              class="form-control shadow-sm"
+              placeholder="Search company"
+              required
+            />
+            <button id="btnSearch" class="btn btn-success text-white">
+              Search
+            </button>
+          </div>
+          <div id="reviewList">
+            <!-- <div class="mt-2 border bg-light-subtle p-2">
+              <p><strong>Comapany Name:</strong> ccs</p>
+              <p><strong>Comapany Rating:</strong> ccs</p>
+              <br />
+              <p><strong>Company Pros:</strong> ccs</p>
+              <p><strong>Comapany Cons:</strong> ccs</p>
+              <p><strong>Comapany Reviews:</strong> ★ ★ ★ ★ ★</p>
+              <hr />
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="index.js"></script>
+</html>
