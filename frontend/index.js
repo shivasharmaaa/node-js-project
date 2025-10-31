@@ -19,6 +19,19 @@ stars.forEach((star, i) => {
   });
 });
 
+function throttle(fn, delay) {
+  let flag = true;
+  return function (...args) {
+    if (flag) {
+      fn(...args);
+      flag = false;
+      setTimeout(() => (flag = true), delay);
+    }
+  };
+}
+
+const throttleCompanyReviews = throttle(companyReviews, 1000);
+
 async function handleSubmit(event) {
   event.preventDefault();
   const company = document.getElementById("company").value;
@@ -56,7 +69,7 @@ searchBtn.addEventListener("click", () => {
     return;
   }
   reviewList.innerHTML = "";
-  companyReviews(inputValue);
+  throttleCompanyReviews(inputValue);
 });
 
 async function companyReviews(companyName) {
